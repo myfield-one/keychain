@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f7f2">
+<title>MyField Keychain Demo</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f4f7f2; --panel:#fff; --text:#172018; --muted:#556157; --line:#dce5d8; --hover:#eef4eb; --green:#1f6b35; --on-green:white; font: 14px/1.45 system-ui,sans-serif }
+  @media(prefers-color-scheme:dark) { :root { --bg:#0f1115; --panel:#16181d; --text:#f5f7f2; --muted:#abb5ad; --line:#2c313a; --hover:#212922; --green:#5ad291; --on-green:#082714 } }
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  body { display:flex; flex-direction:column; min-height:100dvh; margin:0; color:var(--text); background:var(--bg) }
+  .demo-notice { --notice-bg:#fff1d4; --notice-ink:#513510; --notice-line:#ead29d; background:var(--notice-bg); color:var(--notice-ink); border-bottom:1px solid var(--notice-line) }
+  .demo-notice-inner { max-width:1180px; margin:auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px 24px; padding:14px 20px }
+  .demo-notice strong { display:block; margin-bottom:2px; font-size:15px }
+  .demo-notice a { color:inherit; text-underline-offset:3px }
+  .demo-production { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:6px 10px; border:1px solid var(--notice-line); border-radius:8px; text-decoration:none; font-weight:600 }
+  .demo-production:hover { text-decoration:underline }
+  @media(prefers-color-scheme:dark) { .demo-notice { --notice-bg:#362811; --notice-ink:#ffe8b3; --notice-line:#705627 } }
+  button,input { font:inherit; color:inherit }
+  button { cursor:pointer; background:none; border:1px solid var(--line); border-radius:8px; min-height:34px; padding:6px 12px }
+  button:hover { background:var(--hover) }
+  button:disabled { opacity:.55; cursor:default }
+  .primary { background:var(--green); border-color:var(--green); color:var(--on-green); font-weight:600 }
+  .primary:hover { background:var(--green); filter:brightness(.92) }
+  .link { border:0; min-height:auto; padding:0; background:none }
+  .link:hover { background:none; text-decoration:underline }
+  svg { width:16px; height:16px; vertical-align:-3px; margin-right:4px }
+  .entry { flex:1; display:grid; place-content:center; justify-items:center; padding:32px 16px; grid-template-columns:minmax(0,500px); gap:8px }
+  .card { display:flex; flex-direction:column; width:100%; min-height:440px; padding:26px 28px 20px; background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:0 20px 60px #18371c1a }
+  h1,h2,p { margin:0 }
+  .card h1 { font-size:20px }
+  .intro { min-height:46px }
+  .actions { display:grid; width:min(100%,280px); margin:0 auto; gap:8px }
+  .actions button { min-height:44px }
+  .choose .actions { margin-top:106px }
+  .current .actions { margin-top:58px }
+  .summary { position:relative; display:flex; align-items:center; gap:12px; height:72px; padding:16px; background:var(--hover); border-radius:8px; margin-bottom:41px; font-size:18px; font-weight:600 }
+  .summary .badge { display:grid; place-items:center; flex:none; width:40px; height:40px; border-radius:8px; background:color-mix(in srgb,var(--green) 15%,transparent); color:var(--green) }
+  .badge svg { margin:0; width:20px; height:20px }
+  #recentName { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-right:29px }
+  .summary small { position:absolute; right:12px; bottom:8px; font:11px monospace; color:var(--muted) }
+  @media(max-width:339px) { .summary small { display:none } #recentName { padding-right:0 } }
+  .name { position:relative; margin:24px 0 18px }
+  .name label { position:absolute; top:-8px; left:12px; padding:0 4px; background:var(--panel); color:var(--muted); font-size:11px }
+  input { min-width:0; width:100%; min-height:42px; border:1px solid var(--line); border-radius:8px; background:var(--panel); padding:8px 12px }
+  .name input { height:56px; padding:8px 40px; font-size:18px; text-align:center }
+  #shuffle { position:absolute; right:8px; top:15px; padding:4px; min-height:26px }
+  nav { margin-top:auto; display:flex; justify-content:space-between; gap:10px; font-size:13px; padding-top:20px }
+  .workspace { flex:1; display:grid; width:100%; max-width:1180px; margin:0 auto }
+  aside { display:none; padding:16px; background:var(--panel); border-right:1px solid var(--line); font-weight:600 }
+  aside p { margin-top:20px; padding:8px; border-radius:8px; background:var(--hover); color:var(--green) }
+  .manage { min-width:0; padding:16px }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px }
+  header h1 { font-size:20px; visibility:hidden }
+  .panel { border:1px solid var(--line); border-radius:8px; padding:16px; background:var(--panel); margin-bottom:16px }
+  .panel h2 { font-size:17px; overflow-wrap:anywhere }
+  #rename { color:var(--green); margin-top:6px }
+  .owners-head { display:flex; flex-direction:column; gap:10px; margin-bottom:12px }
+  .owners-head h2 { font-size:15px }
+  .owner-actions { display:grid; gap:8px }
+  .owner { width:100%; border-width:1px 0 0; border-radius:0; padding:12px 4px; text-align:left; overflow-wrap:anywhere }
+  .owner small { display:block; color:var(--muted); padding-left:24px }
+  .status { color:var(--muted); margin:12px 0 0; overflow-wrap:anywhere }
+  .status:empty { display:none }
+  #cancel { position:fixed; bottom:16px; right:16px; background:var(--panel) }
+  dialog { max-width:calc(100vw - 32px); width:420px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--text) }
+  dialog::backdrop { background:#0006 }
+  dialog form { display:grid; gap:12px }
+  dialog h2 { font-size:18px }
+  dialog footer { display:flex; justify-content:flex-end; gap:8px }
+  @media(min-width:400px) { .owner-actions { grid-auto-flow:column; grid-auto-columns:1fr } }
+  @media(min-width:640px) { .owners-head { flex-direction:row; align-items:center; justify-content:space-between } }
+  @media(min-width:768px) { .workspace { grid-template-columns:250px minmax(0,1fr) } aside { display:block } .manage { padding:16px 28px } header h1 { visibility:visible } }
+  @media(max-width:339px) { .card { padding-inline:20px } .card h1 { font-size:18px } }
+</style>
+<section class="demo-notice" aria-labelledby="demo-title">
+  <div class="demo-notice-inner">
+    <div>
+      <strong id="demo-title">MyField Keychain Demo</strong>
+      <p>The demo runs entirely in your browser and stores its records locally.</p>
+      <p><a href="https://github.com/myfield-one/keychain">View source on GitHub</a></p>
+    </div>
+    <a class="demo-production" href="https://myfield.one/">Go to myfield.one <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="key-icon" viewBox="0 0 24 24"><path d="M15.5 14a5.5 5.5 0 1 0-5.2-7.3L2 15v5h5v-3h3v-3l1.7-1.7A5.5 5.5 0 0 0 15.5 14Z"/><circle cx="16" cy="8" r="1"/></symbol>
+  <symbol id="passkey-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0c0 4-1 7-2 9M6 16v-4a6 6 0 1 1 12 0c0 4-.7 7-2 10M8 21c1-2 1-5 1-9a3 3 0 0 1 6 0c0 3-.3 6-1.5 9M12 12c0 3-.3 5-1 7"/></symbol>
+  <symbol id="lock-icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+<main id="entry" class="entry">
+  <section id="card" class="card choose">
+    <div class="intro"><h1 id="title">Use existing Keychain</h1></div>
+    <div class="actions">
+      <div id="recent" class="summary" hidden><span id="recentIcon" class="badge"></span><span id="recentName"></span><small id="recentTail"></small></div>
+      <button id="open" class="primary" hidden>Open Keychain</button>
+      <div id="nameRow" class="name" hidden>
+        <label for="label">Keychain name</label><input id="label" maxlength="80">
+        <button id="shuffle" class="link" aria-label="New name" type="button">↻</button>
+      </div>
+      <button id="passkey" class="primary"></button>
+      <button id="passphrase"></button>
+    </div>
+    <p id="entryStatus" class="status" role="status"></p>
+    <nav><button id="back" class="link" type="button"></button><button id="alternate" class="link" type="button"></button></nav>
+  </section>
+</main>
+<div id="workspace" class="workspace" hidden>
+  <aside><strong id="sidebarName"></strong><p>Keychain</p></aside>
+  <main class="manage">
+    <header><h1>Keychain</h1><button id="lock" class="link">Lock</button></header>
+    <section class="panel"><h2 id="name"></h2><button id="rename" class="link">Rename</button></section>
+    <section class="panel">
+      <div class="owners-head"><h2>Owner keys</h2><div class="owner-actions">
+        <button id="addPhrase">Add Passphrase</button><button id="add">Add Passkey</button>
+      </div></div>
+      <div id="owners"></div>
+    </section>
+    <p id="manageStatus" class="status" role="status"></p>
+  </main>
+</div>
+<button id="cancel" type="button" hidden>Cancel</button>
+<dialog id="action"><form method="dialog" id="form">
+  <h2 id="dialogTitle"></h2><p id="description"></p>
+  <label id="draftRow">Name<input id="draft" maxlength="80"></label>
+  <label id="emailRow">Email<input id="email" type="email" autocomplete="username"></label>
+  <label id="passwordRow">Passphrase<input id="password" type="password"></label>
+  <footer><button value="cancel" formnovalidate>Cancel</button><button id="submit" class="primary" value="ok">Confirm</button></footer>
+</form></dialog>
+<script>
+  // The old worker can still serve a cached app.js during migration.
+  if (navigator.serviceWorker) {
+    const scope = new URL("./", location.href).href;
+    const workerUrl = new URL("sw.js", scope).href;
+    navigator.serviceWorker.getRegistration(scope).then(registration => {
+      if (registration?.scope === scope && registration.active?.scriptURL === workerUrl) {
+        return registration.update();
+      }
+    }).catch(() => {});
+  }
+</script>
+<script type="module" src="./app.js"></script>

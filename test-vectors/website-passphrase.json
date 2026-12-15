@@ -1,0 +1,40 @@
+{
+  "input": {
+    "email": "fixture@example.test",
+    "password": "violet harbor lantern maple"
+  },
+  "did": "did:mfid:12121212121212121212121212121212",
+  "mfid": "12121212121212121212121212121212",
+  "rootKeyId": "rk_34343434343434343434343434343434",
+  "entry": {
+    "kind": "passphrase",
+    "ownerMethodId": "did:mfid:12121212121212121212121212121212#owner-1",
+    "salt": "F5zZYW97aAxJjKVXQ4FQlqqRvvlwYEXsfyYJiZP9_qw",
+    "iv": "H4jpZlV2vyG6Ko9v",
+    "aad": "{\"kind\":\"passphrase\",\"mfid\":\"12121212121212121212121212121212\",\"ownerMethodId\":\"did:mfid:12121212121212121212121212121212#owner-1\",\"rootKeyId\":\"rk_34343434343434343434343434343434\",\"typ\":\"auth.keychain.entry\"}",
+    "ciphertext": "metzazkurPvlkD6LZxii6Bqy8Bgbl-PwIHrDKxg9gIq6MMrk3P-U5WU5-uJjTRxK",
+    "labelEnvelope": {
+      "iv": "YxNCu5eD9ltEoX3c",
+      "aad": "{\"kind\":\"passphrase\",\"mfid\":\"12121212121212121212121212121212\",\"ownerMethodId\":\"did:mfid:12121212121212121212121212121212#owner-1\",\"rootKeyId\":\"rk_34343434343434343434343434343434\",\"typ\":\"auth.keychain.entry.label\"}",
+      "ciphertext": "3MuK-Of1YuGGx_qs0xVcNWwHK8oEkoKTGXI5Xhwr_-tN6gdHFpSGIup3VfVgSlvTdhSqPqJZY2sVIMDrbuYqSJHR86D8erM3-8J9PvjRKLM6kUhJCoE"
+    }
+  },
+  "passphraseEnvelope": {
+    "v": 1,
+    "typ": "auth.passphrase-envelope.v1",
+    "mfid": "12121212121212121212121212121212",
+    "ownerMethodId": "did:mfid:12121212121212121212121212121212#owner-1",
+    "passphraseId": "pp_3606bc8598b772b876e92c2a809e74bfa887d0d070fa68b21729790bb478cdd8",
+    "kdfVersion": 1,
+    "iv": "Rs_94vNlZm5T3Y7R",
+    "aad": "{\"kdfVersion\":1,\"mfid\":\"12121212121212121212121212121212\",\"ownerMethodId\":\"did:mfid:12121212121212121212121212121212#owner-1\",\"passphraseId\":\"pp_3606bc8598b772b876e92c2a809e74bfa887d0d070fa68b21729790bb478cdd8\",\"typ\":\"auth.passphrase-envelope.v1\"}",
+    "ciphertext": "N8CbpHQAFbFpjQ7Up8eGwkEDWqGmn2H_YWkiwDxfhTWxkRSLuFFTm2z5V6GRTGInNNhOkZY5x5a7eoKUwZJaWxZ07AKAPsRq4XDk9lhI90nL99nM3nuBWsjoLRvVJAX5Si1mWw4gTxdlZHUSEe-shJjMX8B8efl4ezWxLA-M2jmLg9y_6yNgoRxGH4R65ysQyXAT4uyp__dXig",
+    "createdAt": "2026-12-01T15:00:38.784Z"
+  },
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "BgcCUn4nHxKPESr2wQ7xhFG8iI8upUYY2WNzOqkjyqU",
+    "y": "WIXQHCco5_bmv8C8NoyYD8zQpjzCfkBzv55QAfISHEA"
+  }
+}

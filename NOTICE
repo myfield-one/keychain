@@ -1,0 +1,15 @@
+MyField Keychain
+Copyright (c) 2026 OPENTECH AI PTE. LTD.
+
+This project includes code adapted from the MyField Keychain implementation.
+
+The browser bundle includes @myfield/mfid (Apache-2.0):
+https://github.com/myfield-one/mfid
+
+mfid
+Copyright 2026 OPENTECH AI PTE. LTD.
+This package contains the mfid DID method/profile v1 implementation.
+
+The browser bundle includes @noble/hashes (MIT):
+https://github.com/paulmillr/noble-hashes
+See LICENSE.noble-hashes for the full license.

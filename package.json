@@ -1,0 +1,52 @@
+{
+  "name": "@myfield/keychain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/local-keychain.js"
+    }
+  },
+  "types": "./dist/types/index.d.ts",
+  "files": [
+    "dist/local-keychain.js",
+    "dist/types/index.d.ts",
+    "dist/types/errors.d.ts",
+    "test-vectors",
+    "CHANGELOG.md",
+    "NOTICE",
+    "LICENSE.noble-hashes"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build:package && node scripts/build-demo.mjs",
+    "build:package": "tsc && node scripts/build-package.mjs",
+    "serve": "python3 -m http.server --bind localhost --directory dist",
+    "prepack": "npm run build:package",
+    "test": "npm run build && node --test test/*.test.js",
+    "test:package": "node test/package.mjs"
+  },
+  "dependencies": {
+    "@myfield/mfid": "0.9.0",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1",
+    "typescript": "5.5.4"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myfield-one/keychain.git"
+  },
+  "description": "A runnable reference implementation of the core Keychain management flows in the hosted MyField service.",
+  "homepage": "https://github.com/myfield-one/keychain",
+  "bugs": {
+    "url": "https://github.com/myfield-one/keychain/issues"
+  }
+}

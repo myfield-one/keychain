@@ -1,0 +1,16 @@
+{
+  "did": "did:mfid:0123456789abcdef0123456789abcdef",
+  "mfid": "0123456789abcdef0123456789abcdef",
+  "rootKeyId": "rk_abababababababababababababababab",
+  "prf": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+  "root": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8",
+  "entry": {
+    "kind": "passkey-prf",
+    "ownerMethodId": "did:mfid:0123456789abcdef0123456789abcdef#owner-1",
+    "credentialId": "gIGCg4SFhoeIiYqLjI2Ojw",
+    "salt": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8",
+    "iv": "YGFiY2RlZmdoaWpr",
+    "aad": "{\"credentialId\":\"gIGCg4SFhoeIiYqLjI2Ojw\",\"kind\":\"passkey-prf\",\"mfid\":\"0123456789abcdef0123456789abcdef\",\"ownerMethodId\":\"did:mfid:0123456789abcdef0123456789abcdef#owner-1\",\"rootKeyId\":\"rk_abababababababababababababababab\",\"typ\":\"auth.keychain.entry\"}",
+    "ciphertext": "9PbKQORuh6JrVNXmT5E01wdAdofNmtMCUb8Y8SWNRjXTqeyd2qcu_YfK6IpnGYsD"
+  }
+}
